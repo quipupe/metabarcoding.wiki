@@ -164,6 +164,54 @@ dim(seqtab.nochim) #17 18156
 ```
 <img src="https://user-images.githubusercontent.com/65085733/83517098-eb234780-a49d-11ea-8ede-d3906246286b.png" width="1000">
 
+There are two modes ~400/427 nt. I will use reads from 396 to 427 nt because of length variation in the V3-V4 marker.
+```
+seqtab.nochim_cut <- seqtab.nochim[,nchar(colnames(seqtab.nochim)) %in% 396:427]
+hist(nchar(getSequences(seqtab.nochim_cut)), main="Distribution of sequence lengths")
+dim(seqtab.nochim_cut) #17 18087
+
+summary_tab_post <- data.frame(row.names=samples, dada2_input=filtered_out_final[,1],
+                          filtered=filtered_out_final[,2], dada_f=sapply(dada_forward, getN),
+                          dada_r=sapply(dada_reverse, getN), merged=sapply(merged_amplicons_ov10, getN),
+                          nonchim=rowSums(seqtab.nochim), nonchim_cut=rowSums(seqtab.nochim_cut),
+                          final_perc_reads_retained=round(rowSums(seqtab.nochim_cut)/filtered_out_final[,1]*100, 1))
+summary_tab_post
+```
+write.table(summary_tab_post, "summary_final", sep="\t")
+
+#taxonomia 18 de abril
+#se hace la taxonomia comparando contra la base de datos silva
+taxa <- assignTaxonomy(seqtab.nochim_cut, "silva_nr_v138_train_set.fa.gz", tryRC=T, multithread = T, verbose = T)
+
+#el parametro inicial de identificacion es bootstrap 50
+#hare un nuevo elemento con bootstrap 70
+taxa70 <- assignTaxonomy(seqtab.nochim_cut, "silva_nr_v138_train_set.fa.gz", minBoot = 70, tryRC=T, multithread = T, verbose = T)
+
+#check las asignaciones
+head(unname(taxa))
+tail(unname(taxa))
+head(unname(taxa70))
+tail(unname(taxa70))
+
+#cuantos NA o no asignaciones hay
+sum(is.na(taxa[,5])) #4040 Familia
+sum(is.na(taxa[,6])) #8295 Genero
+sum(is.na(taxa[,5])) #5367 Familia
+sum(is.na(taxa[,6])) #9921 Genero
+dim(taxa) #18087 6
+#La diferencia entre taxa y taxa70 son mil datos menos, no me parece tanto
+#c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus")
+#asignar especies
+taxa70_sp <- assignSpecies(seqtab.nochim_cut, "silva_species_assignment_v138.fa.gz", n=1000, tryRC=T, verbose = T)
+#658 out of 18087 were assigned to the species level.
+taxa70_sp <- assignSpecies(seqtab.nochim_cut, "silva_species_assignment_v138.fa.gz", n=1000, tryRC=T, verbose = T)
+
+#Asignar multi especies
+taxa70_sp_multi <- assignSpecies(seqtab.nochim_cut, "silva_species_assignment_v138.fa.gz", allowMulti = T, n=1000, tryRC=T, verbose = T)
+#1079 out of 18087 were assigned to the species level.
+
+
+
 
 <img src="" width="1000">
 <img src="" width="1000">
