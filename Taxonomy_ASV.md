@@ -75,13 +75,6 @@ asv_tax_sp_multi <- taxa70_sp_multi
 row.names(asv_tax_sp_multi) <- sub(">", "", asv_headers)
 write.table(asv_tax_sp_multi, "ASVs_taxonomy_final_sp_multi.tsv", sep="\t", quote=F, col.names=NA)
 ```
-
-#mas de 1000 ASVs hasta ASV_207
-#mas de 10000 ASVs hasta ASV_11
-#mas de 5000 ASVs hasta ASV_34
-
-
-<img src="" width="1000">
-<img src="" width="1000">
-<img src="" width="1000">
-<img src="" width="1000">
+>1000 ASVs hasta ASV_207.
+>10000 ASVs hasta ASV_11.
+>5000 ASVs hasta ASV_34.
