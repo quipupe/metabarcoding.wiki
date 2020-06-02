@@ -19,10 +19,32 @@ Read the ASV .tsv file
 tax_tab <- as.matrix(read.table("ASVs_taxonomy_final.tsv", header=T,
                                 row.names=1, check.names=F, sep="\t"))
 head(tax_tab)
+      Kingdom    Phylum             Class                
+ASV_1 "Bacteria" "Campilobacterota" "Campylobacteria"    
+ASV_2 "Bacteria" "Fusobacteriota"   "Fusobacteriia"      
+ASV_3 "Bacteria" "Bacteroidota"     "Bacteroidia"        
+ASV_4 "Bacteria" "Proteobacteria"   "Gammaproteobacteria"
+ASV_5 "Bacteria" "Proteobacteria"   "Gammaproteobacteria"
+ASV_6 "Bacteria" "Bacteroidota"     "Bacteroidia"        
+      Order               Family              Genus           
+ASV_1 "Campylobacterales" "Arcobacteraceae"   "Arcobacter"    
+ASV_2 "Fusobacteriales"   "Leptotrichiaceae"  "Hypnocyclicus" 
+ASV_3 "Flavobacteriales"  "Flavobacteriaceae" "Flavobacterium"
+ASV_4 "Alteromonadales"   "Alteromonadaceae"  "Alteromonas"   
+ASV_5 "Aeromonadales"     "Aeromonadaceae"    "Aeromonas"     
+ASV_6 "Bacteroidales"     "Paludibacteraceae" "Paludibacter"
+
 
 tax_tab_sp <- as.matrix(read.table("ASVs_taxonomy_final_sp.tsv", header=T,
                                 row.names=1, check.names=F, sep="\t"))
 head(tax_tab_sp)
+      Genus            Species        
+ASV_1 "Arcobacter"     "cryaerophilus"
+ASV_2 NA               NA             
+ASV_3 "Flavobacterium" "succinicans"  
+ASV_4 "Alteromonas"    NA             
+ASV_5 "Aeromonas"      NA             
+ASV_6 NA               NA
 ```
 Bind the main table with the species table
 ```
