@@ -1,5 +1,5 @@
 ## Setup
-Set directory
+Set working directory
 ```
 setwd("/Users/pipor/Desktop/agua/")
 ```
@@ -103,7 +103,69 @@ The filtered forward length should be around `250-17=233` and the reverse, `225-
 err_forward_reads <- learnErrors(filtered_forward_reads2, multithread = T, verbose = T)
 err_reverse_reads <- learnErrors(filtered_reverse_reads2, multithread = T, verbose = T)
 ```
+## Dereplication
+```
+derep_forward <- derepFastq(filtered_forward_reads2, verbose=TRUE)
+names(derep_forward) <- samples
+derep_reverse <- derepFastq(filtered_reverse_reads2, verbose=TRUE)
+names(derep_reverse) <- samples
+```
+
+## DADA, inferring ASVs
+Multithread option works only in Linux
+```
+dada_forward <- dada(derep_forward, err=err_forward_reads, pool="pseudo", multithread = T, verbose =T)
+dada_reverse <- dada(derep_reverse, err=err_reverse_reads, pool="pseudo", multithread = T, verbose =T)
+```
+
+Merge forward and reverse, overlapping = 10 
+```
+merged_amplicons_ov10 <- mergePairs(dada_forward, derep_forward, dada_reverse, derep_reverse, trimOverhang=TRUE, minOverlap = 10)
+seqtab_ov10 <- makeSequenceTable(merged_amplicons_ov10)
+table(nchar(getSequences(seqtab_ov10)))
+dim(seqtab_ov10) #17 154548
+```
+The contig length should be around 450 - 460 nt. But, as we trimmed 17 + 21 bases, we got 40 nt less.
+The V3-V4 region is variable so we could find some length differences.
+```
+hist(nchar(getSequences(seqtab_ov10)), main="Distribution of sequence lengths")
+```
+<img src="https://user-images.githubusercontent.com/65085733/83516150-34729780-a49c-11ea-9ecd-20dc085a0ae4.png" width="800">
+
+Create a new variable using this csv
+filtered_out_final <- read.csv("filtered_out_final.csv", header =T, row.names=1)
+
+## Summary
+```
+getN <- function(x) sum(getUniques(x))
+summary_tab_pre <- data.frame(row.names=samples, dada2_input=filtered_out_final[,1],
+                          filtered=filtered_out_final[,2], dada_f=sapply(dada_forward, getN),
+                          dada_r=sapply(dada_reverse, getN), merged=sapply(merged_amplicons_ov10, getN))
+summary_tab_pre
+```
+How to save and load the environment (1.5 Gb)
+```
+save.image("C:/Users/pipor/Desktop/agua/environment.RData")
+load('environment.RData')
+```
+
+Use R in Ubuntu, when you find problems  to install packages use 
+```
+Sys.setenv(R_INSTALL_STAGED = FALSE)
+```
+
+## Chimera removal
+```
+seqtab.nochim <- removeBimeraDenovo(seqtab_ov10, verbose=T, multithread = T)
+sum(seqtab.nochim)/sum(seqtab_ov10) #[1] 0.7055016 
+hist(nchar(getSequences(seqtab.nochim)), main="Distribution of sequence lengths")
+table(nchar(getSequences(seqtab.nochim)))
+dim(seqtab.nochim) #17 18156
+```
+<img src="https://user-images.githubusercontent.com/65085733/83517098-eb234780-a49d-11ea-8ede-d3906246286b.png" width="1000">
 
 
+<img src="" width="1000">
+<img src="" width="1000">
 <img src="" width="1000">
 <img src="" width="1000">
