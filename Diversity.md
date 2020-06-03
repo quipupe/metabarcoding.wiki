@@ -189,7 +189,7 @@ plot_ordination(vst_physeq, vst_pcoa, color="position") +
   theme(legend.position="none")
 ```
 No labels
-<img src="https://user-images.githubusercontent.com/65085733/83568990-72e27380-a4e9-11ea-9e27-7d0f654fbc91.png" width="800">
+<img src="https://user-images.githubusercontent.com/65085733/83588627-6e34b400-a517-11ea-912f-c8c1c42ad306.png" width="800">
 
 ## Counting taxa
 First we need to create a phyloseq object using our un-transformed count table
