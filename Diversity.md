@@ -226,10 +226,12 @@ Playa_Herradura	83048
 Now we can call the `plot_richness()` function on our phyloseq object
 ```
 #Usign Chao1 and Shannon
+#River and sea
 plot_richness(ASV_physeq, color="type", measures=c("Chao1", "Shannon")) + 
   scale_color_manual(values=unique(metadata$color_type[order(metadata$type)])) +
   theme(legend.title = element_blank())
 
+#4 localities (out of Lima, within Lima, coastal and wetland)
 plot_richness(ASV_physeq, color="position", measures=c("Chao1", "Shannon")) + 
   scale_color_manual(values=unique(metadata$color_Lima[order(metadata$position)])) +
   theme(legend.title = element_blank())
@@ -238,10 +240,6 @@ plot by grouping sample types while still coloring by the characteristics column
 ```
 plot_richness(ASV_physeq, x="type", color="position", measures=c("Chao1", "Shannon")) + 
   scale_color_manual(values=unique(metadata$color_Lima[order(metadata$color_Lima)])) +
-  theme(legend.title = element_blank())
-
-plot_richness(ASV_physeq, x="type", color="char", measures=c("Chao1", "Shannon")) + 
-  scale_color_manual(values=unique(sample_info_tab$color[order(sample_info_tab$char)])) +
   theme(legend.title = element_blank())
 ```
 Another way to plot Shannon and Simpson diversity indexes
@@ -256,5 +254,26 @@ plot_richness(ASV_physeq, x="type", color="position", measures=c("Shannon", "Sim
   theme(legend.title = element_text(size=15, face="bold")) +
   theme(legend.text = element_text(size=15))
 ```
-
 <img src="https://user-images.githubusercontent.com/65085733/83588387-e8b10400-a516-11ea-8796-3bf5e5dadd00.png" width="800">
+
+```
+estimate_richness(ASV_physeq, measures=c("Shannon", "Simpson"))
+                   Shannon   Simpson
+San_Mateo_1       5.490584 0.9546541
+San_Mateo_2       5.510139 0.9532328
+Tamboraque        5.968867 0.9813317
+Hidroelectrica    5.745525 0.9502112
+Santa_Eulalia     6.802681 0.9944766
+Chacahuaro        6.087399 0.9506682
+Chaclacayo        6.125281 0.9832655
+Huachipa          6.509270 0.9931446
+Pte_Libertadores  4.282142 0.8863411
+Pte_Nuevo         4.732768 0.9119424
+Pte_Universitaria 4.641927 0.9167310
+Pte_Faucett       4.772254 0.9307823
+Pte_Gambeta       4.868543 0.9344456
+Playa_Chucuito    3.539561 0.9216833
+Playa_LaPunta     5.054006 0.9836690
+Humedal_Arenilla  4.407355 0.9187506
+Playa_Herradura   4.506901 0.9733228
+```
