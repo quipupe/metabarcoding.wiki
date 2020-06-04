@@ -22,4 +22,5 @@ To add the information of taxa to ASVs use the SILVA 16S rRNA database.
 The taxonomy order is as follows: c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus").
 
 ## Step 4. [Plot a stack figure for Classes](https://github.com/quipupe/metabarcoding/wiki/Step4.-Stack-plot-for-classes)
-## Step 5. [Use ampvis2 to produce heatmaps of ocurrences for Classes or Genera](https://github.com/quipupe/metabarcoding/wiki/Step5.-ampvis2-and-heatmaps)
+## Step 5. [ampvis2](https://github.com/quipupe/metabarcoding/wiki/Step5.-ampvis2-and-heatmaps)
+Use ampvis2 to produce heatmaps of ocurrences for Classes or Genera
