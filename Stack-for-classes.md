@@ -300,3 +300,4 @@ ggplot(clases_stack.g2, aes(x=Sample, y=Proportion, fill=Major_Taxa)) +
   labs(x="Sample", y="% of 16S rRNA gene copies recovered", title="All samples") +
  facet_grid(~char, scales = 'free_x', space = 'free_x')
 ```
+![image](https://user-images.githubusercontent.com/65085733/83766674-5148cf80-a642-11ea-9bb2-d95bb7897ce8.png)
