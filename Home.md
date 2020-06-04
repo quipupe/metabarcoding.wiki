@@ -1,4 +1,4 @@
-Welcome to the metabarcoding wiki!
+Welcome to the microbial metabarcoding wiki!
 
 ## Step 1. [Use DADA2](https://github.com/quipupe/metabarcoding/wiki/Step1.-DADA2)
 ## Step 2. [Diversity indexes](https://github.com/quipupe/metabarcoding/wiki/Step2.-Diversity)
