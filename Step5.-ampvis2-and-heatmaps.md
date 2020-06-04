@@ -40,6 +40,7 @@ metadataX <-setDT(metadataX, keep.rownames = TRUE)[]
 Create the av2 ammpvis2 object
 ```
 av2 <- amp_load(otutable, metadataX)
+#Phylum and Class
 amp_heatmap(av2, 
             group_by = "number_site", 
             facet_by = "number_position", 
@@ -48,6 +49,21 @@ amp_heatmap(av2,
             tax_aggregate = "Class",
             tax_add = "Phylum",
             plot_colorscale = "sqrt",
-            plot_legendbreaks = c(1, 10, 30, 60)
+            plot_legendbreaks = c(1, 10, 30, 60))
+```
+![image](https://user-images.githubusercontent.com/65085733/83812775-b53eb880-a681-11ea-8d7b-8f253e881ada.png)
+
+```
+#Class and Genus
+amp_heatmap(av2, 
+            group_by = "number_site", 
+            facet_by = "number_position", 
+            plot_values = FALSE,
+            tax_show = 20,
+            tax_aggregate = "Genus",
+            tax_add = "Class",
+            plot_colorscale = "sqrt",
+            plot_legendbreaks = c(1, 10, 30)
 )
-![image](https://user-images.githubusercontent.com/65085733/83812775-b53eb880-a681-11ea-8d7b-8f253e881ada.png
+```
+![image](https://user-images.githubusercontent.com/65085733/83815849-b8887300-a686-11ea-9372-d447c01d6df9.png)
