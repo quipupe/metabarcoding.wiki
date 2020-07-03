@@ -3,9 +3,26 @@ Set working directory
 ```
 setwd("/Users/pipor/Desktop/agua/")
 ```
+Create a file called `samples.txt` with the names information
+```
+cat samples.txt
+01.Chicla
+02.San_Mateo
+03.Tamboraque 
+04.Surco
+06.Santa_Eulalia 
+07.Chaclacayo
+08.Huachipa 
+09.Pte_Libertadores
+10.Pte_Nuevo
+11.Pte_Universitaria
+12.Pte_Faucett
+13.Pte_Gambetta
+```
 Create a variable `samples`
+```
 samples <- scan("samples", what="character")
-
+```
 Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 files to the `samples` variable 
 ```
 forward_reads <- paste0(samples, "_R1_001.fastq.gz")
