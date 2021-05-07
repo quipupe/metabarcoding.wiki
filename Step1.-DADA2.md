@@ -28,8 +28,8 @@ samples <- scan("samples", what="character")
 ```
 Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 labels to the `samples` variable so it agrees with the file names.
 ```
-forward_reads <- paste0(samples, "_R1.fastq.gz")
-reverse_reads <- paste0(samples, "_R2.fastq.gz")
+forward_reads <- paste0(samples, ".R1.fastq.gz")
+reverse_reads <- paste0(samples, ".R2.fastq.gz")
 ```
 I am using 17 samples
 ```
@@ -64,28 +64,38 @@ plotQualityProfile(reverse_reads)
 ```
 Create two variables for the filtered files
 ```
-filtered_forward_reads2 <- paste0(samples, "_R1_filtered2.fq.gz")
-filtered_reverse_reads2 <- paste0(samples, "_R2_filtered2.fq.gz")
+filtered_forward_reads <- paste0(samples, ".R1_filtered.fq.gz")
+filtered_reverse_reads <- paste0(samples, ".R2_filtered.fq.gz")
 ```
-Check again the quality plot. Reads length is 250 nt.
-Forward is OK so I wont trim it (250). Reverse should be trim in the last 25 nt.
+Check again the quality plot. Reads length is 250 nt. 
+
+In general, forwards reads are ok but reverse should be trimmed that's why the truncLen is 250 (F) ann 225 (R). This step must be done in Linux
 ```
-filtered_out <- filterAndTrim(forward_reads, filtered_forward_reads, reverse_reads, filtered_reverse_reads, maxEE=c(2,2), rm.phix=TRUE, truncLen=c(250,225))
+filtered_out <- filterAndTrim(forward_reads, filtered_forward_reads,
+                              reverse_reads, filtered_reverse_reads,
+                              maxEE=c(2,2), rm.phix=TRUE,
+                              truncLen=c(250,225), multithread = T)
 filtered_out
 ```
 In Linux, I checked for Illumina adapter contamination, first. 
 Check this contamination before, if possible.
 ```
-Forward (17 nt)
-CCTACGGGTGGCAGCAG
-Reverse (21 nt)
-GACTACHVGGGTATCTAATCC
-filtered_outF<-filterAndTrim(filtered_forward_reads, filtered_forward_reads2, trimLeft = 17)
-filtered_outR<-filterAndTrim(filtered_reverse_reads, filtered_reverse_reads2, trimLeft = 21)
+#Now, we create a new set of sample for the trimmed reads
+trimmed_reverse_reads <- paste0(samples, ".R2_trimmed.fastq.gz")
+trimmed_forward_reads <- paste0(samples, ".R1_trimmed.fastq.gz")
+
+#We get rid of the first 17 letters 'CCTACGGGTGGCAGCAG'corresponding to the 16S rRNA adapter
+trimmed_outF<-filterAndTrim(filtered_forward_reads, 
+                            trimmed_forward_reads, trimLeft = 17, 
+                            multithread= T)
+#We get rid of the first 21 letter 'GACTACHVGGGTATCTAATCC'corresponding to the 16S rRNA adapter
+trimmed_outR<-filterAndTrim(filtered_reverse_reads, 
+                            trimmed_reverse_reads, trimLeft = 21, 
+                            multithread= T)
 ```
 More help: https://rdrr.io/bioc/dada2/man/filterAndTrim.html
 
-Makte the quality plot for the filtered reads
+Make the quality plot for the filtered reads
 ```
 plotQualityProfile(filtered_forward_reads2)
 plotQualityProfile(filtered_reverse_reads2)
