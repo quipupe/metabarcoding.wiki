@@ -1,9 +1,11 @@
 ## Setup
-Set working directory
+In RStudio, set working directory
 ```
 setwd("/Users/pipor/Desktop/agua/")
+#If you are in Linux the command is 
+#setwd('/mnt/c/Users/pipor/Desktop/agua/river')
 ```
-Create a file called `samples.txt` with the names information
+Create a file called `samples.txt` with the sample name information
 ```
 cat samples.txt
 01.Chicla
