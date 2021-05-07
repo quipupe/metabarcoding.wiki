@@ -2,6 +2,7 @@
 In RStudio, set working directory
 ```
 setwd("/Users/pipor/Desktop/agua/")
+
 #If you are in Linux the command is 
 #setwd('/mnt/c/Users/pipor/Desktop/agua/river')
 ```
@@ -25,10 +26,10 @@ Create a variable `samples`
 ```
 samples <- scan("samples", what="character")
 ```
-Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 files to the `samples` variable 
+Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 labels to the `samples` variable so it agrees with the file names.
 ```
-forward_reads <- paste0(samples, "_R1_001.fastq.gz")
-reverse_reads <- paste0(samples, "_R2_001.fastq.gz")
+forward_reads <- paste0(samples, "_R1.fastq.gz")
+reverse_reads <- paste0(samples, "_R2.fastq.gz")
 ```
 I am using 17 samples
 ```
