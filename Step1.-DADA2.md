@@ -53,6 +53,10 @@ I am using 17 samples
 
 0303_S9_L001_R1_filtered2.fq.gz
 0310_S16_L001_R1_filtered2.fq.gz
+
+#A matrix with no blanks included
+trimmed_forward_reads[1:25] -> trimmed_forward_reads_noblanks
+trimmed_reverse_reads[1:25] -> trimmed_reverse_reads_noblanks
 ```
 Link to the [medata](https://docs.google.com/spreadsheets/d/1Ds3vE0g5erQRhI0-PdhGmc8-_NkZX7_hJm1P5Uw_eds/edit?usp=sharing)
 
@@ -61,6 +65,13 @@ Make the quality plot
 ```
 plotQualityProfile(forward_reads)
 plotQualityProfile(reverse_reads)
+
+#Quality plots for the trimmed reads
+plotQualityProfile(trimmed_forward_reads) #-17 nt 233
+plotQualityProfile(trimmed_reverse_reads) #-21 nt 229
+
+plotQualityProfile(trimmed_forward_reads_noblanks) #-17 nt 233
+plotQualityProfile(trimmed_reverse_reads_noblanks) #-21 nt 229
 ```
 Create two variables for the filtered files
 ```
@@ -130,14 +141,25 @@ The filtered forward length should be around `250-17=233` and the reverse, `225-
 
 ## Error learning
 ```
-err_forward_reads <- learnErrors(filtered_forward_reads2, multithread = T, verbose = T)
-err_reverse_reads <- learnErrors(filtered_reverse_reads2, multithread = T, verbose = T)
+err_forward_reads <- learnErrors(trimmed_forward_reads, multithread = T, verbose = T)
+err_reverse_reads <- learnErrors(trimmed_reverse_reads, multithread = T, verbose = T)
+
+#No blanks
+err_forward_reads <- learnErrors(trimmed_forward_reads_noblanks, multithread = T, verbose = T)
+err_reverse_reads <- learnErrors(trimmed_reverse_reads_noblanks, multithread = T, verbose = T)
+
+#Plot errors, ideally the black dots should follow the black line
+plotErrors(err_forward_reads, nominalQ=TRUE)
+plotErrors(err_reverse_reads, nominalQ=TRUE)
+
+#PLEASE STOP HERE AND SAVE THE DATA
+save.image("./noviembre.RData")
 ```
 ## Dereplication
 ```
-derep_forward <- derepFastq(filtered_forward_reads2, verbose=TRUE)
+derep_forward <- derepFastq(trimmed_forward_reads, verbose=TRUE)
 names(derep_forward) <- samples
-derep_reverse <- derepFastq(filtered_reverse_reads2, verbose=TRUE)
+derep_reverse <- derepFastq(trimmed_reverse_reads, verbose=TRUE)
 names(derep_reverse) <- samples
 ```
 
@@ -152,6 +174,8 @@ Merge forward and reverse, overlapping = 10
 ```
 merged_amplicons_ov10 <- mergePairs(dada_forward, derep_forward, dada_reverse, derep_reverse, trimOverhang=TRUE, minOverlap = 10)
 seqtab_ov10 <- makeSequenceTable(merged_amplicons_ov10)
+
+#It is possible to make a table and histogram of the data
 table(nchar(getSequences(seqtab_ov10)))
 dim(seqtab_ov10) #17 154548
 ```
@@ -194,9 +218,9 @@ dim(seqtab.nochim) #17 18156
 ```
 <img src="https://user-images.githubusercontent.com/65085733/83517098-eb234780-a49d-11ea-8ede-d3906246286b.png" width="1000">
 
-There are two modes ~400/427 nt. I will use reads from 396 to 427 nt because of length variation in the V3-V4 marker.
+There are two modes ~400/427 nt. I will use reads from 402 to 427 nt because of length variation in the V3-V4 marker.
 ```
-seqtab.nochim_cut <- seqtab.nochim[,nchar(colnames(seqtab.nochim)) %in% 396:427]
+seqtab.nochim_cut <- seqtab.nochim[,nchar(colnames(seqtab.nochim)) %in% 402:427]
 hist(nchar(getSequences(seqtab.nochim_cut)), main="Distribution of sequence lengths")
 dim(seqtab.nochim_cut) #17 18087
 
