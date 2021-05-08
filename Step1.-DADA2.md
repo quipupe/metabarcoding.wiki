@@ -48,29 +48,6 @@ Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 label
 ```
 forward_reads <- paste0(samples, ".R1.fastq.gz")
 reverse_reads <- paste0(samples, ".R2.fastq.gz")
-```
-I am using 17 samples
-```
-0102_S23_L001_R1_filtered2.fq.gz
-0103_S24_L001_R1_filtered2.fq.gz
-0104_S25_L001_R1_filtered2.fq.gz
-0105_S26_L001_R1_filtered2.fq.gz
-0106_S27_L001_R1_filtered2.fq.gz
-
-0108b_S30_L001_R1_filtered2.fq.gz
-0109_S31_L001_R1_filtered2.fq.gz
-0110_S36_L001_R1_filtered2.fq.gz
-0201_S17_L001_R1_filtered2.fq.gz
-0202_S18_L001_R1_filtered2.fq.gz
-
-0203_S19_L001_R1_filtered2.fq.gz
-0204_S20_L001_R1_filtered2.fq.gz
-0205_S21_L001_R1_filtered2.fq.gz
-0301_S7_L001_R1_filtered2.fq.gz
-0302_S8_L001_R1_filtered2.fq.gz
-
-0303_S9_L001_R1_filtered2.fq.gz
-0310_S16_L001_R1_filtered2.fq.gz
 
 #A matrix with no blanks included
 trimmed_forward_reads[1:25] -> trimmed_forward_reads_noblanks
