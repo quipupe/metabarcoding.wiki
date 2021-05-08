@@ -8,7 +8,7 @@ Checkout for adapter contamination.
 Infer ASVs.
 
 Remove chimeras.
-## Step 2. Taxonomy assignation
+## Step 2. [Taxonomy assignation](https://github.com/quipupe/metabarcoding/wiki/Step-2.-Taxonomy-assignation)
 
 ## Step 3. [Diversity indexes](https://github.com/quipupe/metabarcoding/wiki/Step-3.-Diversity)
 Join the ASV table with the metadata.
