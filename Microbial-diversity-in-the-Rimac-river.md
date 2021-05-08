@@ -1,6 +1,6 @@
 Welcome to the microbial metabarcoding wiki!
 
-## Step 1. [Use DADA2](https://github.com/quipupe/metabarcoding/wiki/Step1.-DADA2)
+## Step 1. [Use DADA2](https://github.com/quipupe/metabarcoding/wiki/Step-1.-DADA2)
 Perform quality control.
 
 Checkout for adapter contamination.
