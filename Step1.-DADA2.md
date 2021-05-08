@@ -49,6 +49,10 @@ Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 label
 forward_reads <- paste0(samples, ".R1.fastq.gz")
 reverse_reads <- paste0(samples, ".R2.fastq.gz")
 
+#Trimmed reads
+trimmed_forward_reads <- paste0(samples, ".R1_trimmed.fastq.gz")
+trimmed_reverse_reads <- paste0(samples, ".R2_trimmed.fastq.gz")
+
 #A matrix with no blanks included
 trimmed_forward_reads[1:25] -> trimmed_forward_reads_noblanks
 trimmed_reverse_reads[1:25] -> trimmed_reverse_reads_noblanks
@@ -101,37 +105,10 @@ trimmed_outR<-filterAndTrim(filtered_reverse_reads,
 ```
 More help: https://rdrr.io/bioc/dada2/man/filterAndTrim.html
 
-Make the quality plot for the filtered reads
-```
-plotQualityProfile(filtered_forward_reads2)
-plotQualityProfile(filtered_reverse_reads2)
-```
+
 Forward
 <img src="https://user-images.githubusercontent.com/65085733/83513490-7d741d00-a497-11ea-93f9-e1c5273d919d.png" width="1000">
 
-Numbers should be the same for Forward and Reverse
-```
-Reads: 186801
-Reads: 198011
-Reads: 188588
-Reads: 204425
-Reads: 179235
-
-Reads: 193779
-Reads: 153272
-Reads: 153694
-Reads: 215074
-Reads: 182842
-
-Reads: 194925
-Reads: 200107
-Reads: 180990
-Reads: 152652
-Reads: 165475
-
-Reads: 181058
-Reads: 180935
-```
 The filtered forward length should be around `250-17=233` and the reverse, `225-21=204`
 
 ## Error learning
@@ -150,6 +127,12 @@ plotErrors(err_reverse_reads, nominalQ=TRUE)
 #PLEASE STOP HERE AND SAVE THE DATA
 save.image("./noviembre.RData")
 ```
+```
+#Plot errors, ideally the black dots should follow the black line
+plotErrors(err_forward_reads, nominalQ=TRUE)
+plotErrors(err_reverse_reads, nominalQ=TRUE)
+```
+
 ## Dereplication
 ```
 derep_forward <- derepFastq(trimmed_forward_reads, verbose=TRUE)
