@@ -6,25 +6,43 @@ setwd("/Users/pipor/Desktop/agua/")
 #If you are in Linux the command is 
 #setwd('/mnt/c/Users/pipor/Desktop/agua/river')
 ```
-Create a file called `samples.txt` with the sample name information
+Create a file called `names.txt` with the sample name information (30)
 ```
-cat samples.txt
+cat names.txt
 01.Chicla
 02.San_Mateo
-03.Tamboraque 
-04.Surco
-06.Santa_Eulalia 
+03.Tamboraque
+04.Huanchor
+05.Chacahuaro
+06.Santa_Eulalia
 07.Chaclacayo
-08.Huachipa 
-09.Pte_Libertadores
-10.Pte_Nuevo
-11.Pte_Universitaria
-12.Pte_Faucett
-13.Pte_Gambetta
+08.Huachipa
+09.Libertadores
+10.Nuevo
+11.Universitaria
+12.Faucett
+13.Gambetta
+14.Chicla
+15.San_Mateo
+16.Tamboraque
+17.Huanchor
+18.Santa_Eulalia
+19.Chaclacayo
+20.Huachipa
+21.Libertadores
+22.Nuevo
+23.Universitaria
+24.Faucett
+25.Gambetta
+26.0306.B1
+27.0308.B2
+28.0309.B3
+29.105.B4
+30.10B.B5
 ```
 Create a variable `samples`
 ```
-samples <- scan("samples", what="character")
+samples <- scan("names.txt", what="character")
 ```
 Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 labels to the `samples` variable so it agrees with the file names.
 ```
