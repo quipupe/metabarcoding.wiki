@@ -155,7 +155,7 @@ seqtab_ov10 <- makeSequenceTable(merged_amplicons_ov10)
 
 #It is possible to make a table and histogram of the data
 table(nchar(getSequences(seqtab_ov10)))
-dim(seqtab_ov10) #17 154548
+dim(seqtab_ov10) #30 166256 
 ```
 The contig length should be around 450 - 460 nt. But, as we trimmed 17 + 21 bases, we got 40 nt less.
 The V3-V4 region is variable so we could find some length differences.
@@ -164,16 +164,19 @@ hist(nchar(getSequences(seqtab_ov10)), main="Distribution of sequence lengths")
 ```
 <img src="https://user-images.githubusercontent.com/65085733/83516150-34729780-a49c-11ea-9ecd-20dc085a0ae4.png" width="800">
 
-Create a new variable using this csv
-filtered_out_final <- read.csv("filtered_out_final.csv", header =T, row.names=1)
-
 ## Summary
 ```
 getN <- function(x) sum(getUniques(x))
-summary_tab_pre <- data.frame(row.names=samples, dada2_input=filtered_out_final[,1],
-                          filtered=filtered_out_final[,2], dada_f=sapply(dada_forward, getN),
-                          dada_r=sapply(dada_reverse, getN), merged=sapply(merged_amplicons_ov10, getN))
+
+summary_tab_pre <- data.frame(row.names=samples, dada2_input=filtered_out[,1],
+                              filtered=filtered_out[,2], dada_f=sapply(dada_forward, getN),
+                              dada_r=sapply(dada_reverse, getN), 
+                              merged=sapply(merged_amplicons_ov10, getN))
+
 summary_tab_pre
+
+#Write a CSV file
+write.csv(summary_tab_pre, file='river.pre.statistics.csv')
 ```
 How to save and load the environment (1.5 Gb)
 ```
@@ -186,13 +189,13 @@ Use R in Ubuntu, when you find problems  to install packages use
 Sys.setenv(R_INSTALL_STAGED = FALSE)
 ```
 
-## Chimera removal
+## Chimera removal. This step takes a couple of hours.
 ```
 seqtab.nochim <- removeBimeraDenovo(seqtab_ov10, verbose=T, multithread = T)
-sum(seqtab.nochim)/sum(seqtab_ov10) #[1] 0.7055016 
+sum(seqtab.nochim)/sum(seqtab_ov10) #[1] 0.7384857 
 hist(nchar(getSequences(seqtab.nochim)), main="Distribution of sequence lengths")
 table(nchar(getSequences(seqtab.nochim)))
-dim(seqtab.nochim) #17 18156
+dim(seqtab.nochim)
 ```
 <img src="https://user-images.githubusercontent.com/65085733/83517098-eb234780-a49d-11ea-8ede-d3906246286b.png" width="1000">
 
@@ -200,15 +203,18 @@ There are two modes ~400/427 nt. I will use reads from 402 to 427 nt because of 
 ```
 seqtab.nochim_cut <- seqtab.nochim[,nchar(colnames(seqtab.nochim)) %in% 402:427]
 hist(nchar(getSequences(seqtab.nochim_cut)), main="Distribution of sequence lengths")
-dim(seqtab.nochim_cut) #17 18087
+dim(seqtab.nochim_cut) #30 23684
 
-summary_tab_post <- data.frame(row.names=samples, dada2_input=filtered_out_final[,1],
-                          filtered=filtered_out_final[,2], dada_f=sapply(dada_forward, getN),
-                          dada_r=sapply(dada_reverse, getN), merged=sapply(merged_amplicons_ov10, getN),
-                          nonchim=rowSums(seqtab.nochim), nonchim_cut=rowSums(seqtab.nochim_cut),
-                          final_perc_reads_retained=round(rowSums(seqtab.nochim_cut)/filtered_out_final[,1]*100, 1))
+summary_tab_post <- data.frame(row.names=samples, dada2_input=filtered_out[,1],
+                               filtered=filtered_out[,2], dada_f=sapply(dada_forward, getN),
+                               dada_r=sapply(dada_reverse, getN), merged=sapply(merged_amplicons_ov10, getN),
+                               nonchim=rowSums(seqtab.nochim), nonchim_cut=rowSums(seqtab.nochim_cut),
+                               final_perc_reads_retained=round(rowSums(seqtab.nochim_cut)/filtered_out[,1]*100, 1))
+
 summary_tab_post
 
 write.table(summary_tab_post, "summary_final", sep="\t")
 ```
 ![image](https://user-images.githubusercontent.com/65085733/83769857-fd3fea00-a645-11ea-9e9f-95ddd9fcbe4f.png)
+
+
