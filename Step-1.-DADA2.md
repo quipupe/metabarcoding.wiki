@@ -43,11 +43,19 @@ cat names.txt
 Create a variable `samples`
 ```
 samples <- scan("names.txt", what="character")
+
 ```
+Create two variables for the filtered files
+```
+filtered_forward_reads <- paste0(samples, ".R1_filtered.fq.gz")
+filtered_reverse_reads <- paste0(samples, ".R2_filtered.fq.gz")
+```
+
 Create two variables `forward_reads` and `reverse_reads` adding _R1 or _R2 labels to the `samples` variable so it agrees with the file names.
 ```
 forward_reads <- paste0(samples, ".R1.fastq.gz")
 reverse_reads <- paste0(samples, ".R2.fastq.gz")
+
 
 #Trimmed reads
 trimmed_forward_reads <- paste0(samples, ".R1_trimmed.fastq.gz")
@@ -57,7 +65,7 @@ trimmed_reverse_reads <- paste0(samples, ".R2_trimmed.fastq.gz")
 trimmed_forward_reads[1:25] -> trimmed_forward_reads_noblanks
 trimmed_reverse_reads[1:25] -> trimmed_reverse_reads_noblanks
 ```
-Link to the [medata](https://docs.google.com/spreadsheets/d/1Ds3vE0g5erQRhI0-PdhGmc8-_NkZX7_hJm1P5Uw_eds/edit?usp=sharing)
+Link to the [metadata](https://docs.google.com/spreadsheets/d/1Ds3vE0g5erQRhI0-PdhGmc8-_NkZX7_hJm1P5Uw_eds/edit?usp=sharing)
 
 ## Quality plots
 Make the quality plot
@@ -72,11 +80,7 @@ plotQualityProfile(trimmed_reverse_reads) #-21 nt 229
 plotQualityProfile(trimmed_forward_reads_noblanks) #-17 nt 233
 plotQualityProfile(trimmed_reverse_reads_noblanks) #-21 nt 229
 ```
-Create two variables for the filtered files
-```
-filtered_forward_reads <- paste0(samples, ".R1_filtered.fq.gz")
-filtered_reverse_reads <- paste0(samples, ".R2_filtered.fq.gz")
-```
+
 Check again the quality plot. Reads length is 250 nt. 
 
 In general, forwards reads are ok but reverse should be trimmed that's why the truncLen is 250 (F) ann 225 (R). This step must be done in Linux
@@ -102,6 +106,12 @@ trimmed_outF<-filterAndTrim(filtered_forward_reads,
 trimmed_outR<-filterAndTrim(filtered_reverse_reads, 
                             trimmed_reverse_reads, trimLeft = 21, 
                             multithread= T)
+
+if GACTACHVGGGTATCTAATCC cannot be found, check first GGGTATCTAATCC using this command
+(I assume the fastq files are gzipped)
+
+
+IUPAC code https://www.bioinformatics.org/sms/iupac.html
 ```
 More help: https://rdrr.io/bioc/dada2/man/filterAndTrim.html
 
