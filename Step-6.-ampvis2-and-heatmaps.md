@@ -4,7 +4,8 @@ remotes::install_github("MadsAlbertsen/ampvis2")
 library(ampvis2)
 ```
 Construct a ASV_phyloseq object.
-You will need a [count_tab.csv](https://drive.google.com/open?id=1zDFZNOgkNh5nia_Z4KJ-bich9lNAj-7h) file, a [tax_tab.csv](https://drive.google.com/open?id=1aWpL0wZ6j6gUhCQB4Q7rbpX_xXfIEiTX) file and the [metadata](https://drive.google.com/open?id=1ai5jCg21taxMhv3SXspAqec0AzJTP2iG) file.
+You will need a **count_tab.csv** file, a **tax_tab.csv** file and the **metadata** file.
+The final version of these files can be downloaded from [Romero et al (2021)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0250401)
 ```
 #count_tab
 count_tab<-read.csv("count_tab.csv", header=T, row.names = 1, check.names = F)
